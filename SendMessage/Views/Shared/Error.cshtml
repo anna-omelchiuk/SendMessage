@@ -1,0 +1,12 @@
+﻿@{
+    ViewData["Title"] = "Помилка";
+}
+
+<div class="card">
+    <h1>Не вдалося надіслати лист</h1>
+    <p>Лист збережено, але сталася помилка при роботі з поштою.</p>
+    <p><b>Повідомлення:</b> @ViewData["Message"]</p>
+    <p class="hint">Метод: @ViewData["Action"]</p>
+    <p>Перевірте розділ <b>EmailConfiguration</b> у файлі appsettings.json (email та пароль програми).</p>
+    <p><a class="small-btn" asp-controller="Home" asp-action="Index">Назад</a></p>
+</div>

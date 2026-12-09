@@ -1,0 +1,354 @@
+:root {
+    --bg: #0b0b0d;
+    --surface: #16161a;
+    --surface-2: #1f1f25;
+    --border: #2c2c34;
+    --text: #f5f5f5;
+    --muted: #9a9aa5;
+    --blue: #2f6bff;
+    --red: #e63946;
+    --contrast: #ffffff; 
+    --on-accent: #ffffff;
+}
+
+    :root[data-theme="light"] {
+        --bg: #f2f2f4;
+        --surface: #ffffff;
+        --surface-2: #f7f7f9;
+        --border: #d9d9df;
+        --text: #111114;
+        --muted: #6b6b75;
+        --blue: #1f4fd8;
+        --red: #d62828;
+        --contrast: #111114; 
+        --on-accent: #ffffff;
+    }
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Tahoma, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    transition: background .2s, color .2s;
+}
+
+.top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 28px;
+    border-bottom: 3px solid var(--red);
+    background: var(--surface);
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: var(--contrast);
+    text-decoration: none;
+}
+
+    .logo span {
+        color: var(--blue);
+    }
+
+.top nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+    .top nav a {
+        color: var(--text);
+        text-decoration: none;
+        font-weight: 600;
+        padding-bottom: 2px;
+        border-bottom: 2px solid transparent;
+    }
+
+        .top nav a:hover {
+            border-bottom-color: var(--blue);
+        }
+
+.theme-btn {
+    background: transparent;
+    color: var(--text);
+    border: 2px solid var(--contrast);
+    padding: 6px 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+    .theme-btn:hover {
+        background: var(--contrast);
+        color: var(--bg);
+    }
+
+.page {
+    padding: 24px 28px;
+}
+
+.app {
+    display: flex;
+    gap: 24px;
+    min-height: calc(100vh - 130px);
+}
+
+.letter {
+    flex: 1;
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 6px solid var(--blue);
+    padding: 48px 24px 56px;
+    display: flex;
+    flex-direction: column;
+}
+
+    .letter textarea {
+        flex: 1;
+        width: 100%;
+        border: none;
+        outline: none;
+        resize: none;
+        background: transparent;
+        color: var(--text);
+        font-size: 17px;
+        line-height: 1.6;
+        font-family: Georgia, "Times New Roman", serif;
+    }
+
+    .letter.full {
+        position: fixed;
+        inset: 0;
+        z-index: 10;
+    }
+
+.small-btn {
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    font-size: 13px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+}
+
+    .small-btn:hover {
+        border-color: var(--blue);
+        color: var(--blue);
+    }
+
+.fs-btn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+}
+
+.inspire-btn {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+}
+
+.panel {
+    width: 320px;
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 20px;
+}
+
+.caption {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--muted);
+    margin: 18px 0 8px;
+}
+
+    .caption:first-child {
+        margin-top: 0;
+    }
+
+.pills {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+}
+
+    .pills input {
+        display: none;
+    }
+
+    .pills label {
+        text-align: center;
+        padding: 8px 4px;
+        font-size: 13px;
+        cursor: pointer;
+        border: 1px solid var(--border);
+        background: var(--surface-2);
+        color: var(--text);
+    }
+
+        .pills label:hover {
+            border-color: var(--blue);
+        }
+
+    .pills input:checked + label {
+        background: var(--blue);
+        border-color: var(--blue);
+        color: var(--on-accent);
+        font-weight: 700;
+    }
+
+.field {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 14px;
+}
+
+    .field:focus {
+        outline: none;
+        border-color: var(--blue);
+    }
+
+.style-row {
+    display: flex;
+    justify-content: space-between;
+}
+
+    .style-row b {
+        color: var(--blue);
+    }
+
+.send-btn {
+    margin-top: auto;
+    padding: 15px;
+    border: none;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--on-accent);
+    background: var(--red);
+    cursor: pointer;
+}
+
+    .send-btn:hover {
+        filter: brightness(1.1);
+    }
+
+.link-btn {
+    display: inline-block;
+    text-decoration: none;
+    margin-right: 10px;
+}
+
+.error {
+    color: var(--red);
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--blue);
+    padding: 32px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+    .card h1 {
+        margin-top: 0;
+        color: var(--contrast);
+    }
+
+    .card a {
+        color: var(--blue);
+    }
+
+        .card a.send-btn {
+            color: var(--on-accent);
+        }
+
+.big {
+    font-size: 30px;
+    font-weight: 800;
+    color: var(--red);
+}
+
+.hint {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+    .table th {
+        text-align: left;
+        font-size: 12px;
+        text-transform: uppercase;
+        color: var(--muted);
+        border-bottom: 2px solid var(--contrast);
+        padding: 8px;
+    }
+
+    .table td {
+        padding: 10px 8px;
+        border-bottom: 1px solid var(--border);
+        font-size: 14px;
+    }
+
+.status {
+    padding: 3px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--on-accent);
+}
+
+    .status.sent {
+        background: var(--blue);
+    }
+
+    .status.wait {
+        background: var(--red);
+    }
+
+@media (max-width: 760px) {
+    .top {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .app {
+        flex-direction: column;
+    }
+
+    .letter {
+        min-height: 350px;
+    }
+
+    .panel {
+        width: 100%;
+    }
+
+    .send-btn {
+        margin-top: 20px;
+    }
+}

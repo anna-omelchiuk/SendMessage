@@ -1,0 +1,15 @@
+﻿@model Letter
+@{
+    ViewData["Title"] = "Лист надіслано";
+}
+
+<div class="card">
+    <h1>Лист надіслано в майбутнє!</h1>
+    <p>Ви отримаєте його на <b>@Model.Email</b></p>
+    <p class="big">@Model.DeliverAt.ToString("dd.MM.yyyy HH:mm")</p>
+    <p>Ми вже надіслали вам лист-підтвердження — перевірте пошту (і папку «Спам»).</p>
+    <p>
+        <a class="send-btn link-btn" asp-action="Letters">Перевірити мої листи</a>
+        <a class="small-btn" asp-action="Index">Написати ще один</a>
+    </p>
+</div>

@@ -1,0 +1,49 @@
+﻿@model List<Letter>
+@{
+    ViewData["Title"] = "Мої листи";
+}
+
+<div class="card">
+    <h1>Мої листи</h1>
+
+    @if (!Model.Any())
+    {
+        <p>Листів ще немає. <a asp-action="Index">Напишіть перший!</a></p>
+    }
+    else
+    {
+        <table class="table">
+            <tr>
+                <th>Email</th>
+                <th>Написано</th>
+                <th>Дата доставки</th>
+                <th>Статус</th>
+                <th>Початок листа</th>
+            </tr>
+            @foreach (var l in Model)
+            {
+                <tr>
+                    <td>@l.Email</td>
+                    <td>@l.CreatedAt.ToString("dd.MM.yyyy HH:mm")</td>
+                    <td>@l.DeliverAt.ToString("dd.MM.yyyy HH:mm")</td>
+                    <td>
+                        @if (l.IsSent)
+                        {
+                            <span class="status sent">Доставлено</span>
+                        }
+                        else
+                        {
+                            <span class="status wait">Чекає</span>
+                        }
+                    </td>
+                    <td>@(l.Text.Length > 40 ? l.Text.Substring(0, 40) + "…" : l.Text)</td>
+                </tr>
+            }
+        </table>
+        <p class="hint">Сторінка оновлюється сама кожні 15 секунд.</p>
+    }
+</div>
+
+@section Scripts {
+    <script>setTimeout(() => location.reload(), 15000);</script>
+}

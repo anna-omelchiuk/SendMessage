@@ -1,0 +1,62 @@
+﻿@model LetterForm
+@{
+    ViewData["Title"] = "Написати лист";
+    var options = new (string Value, string Label)[]
+    {
+        ("test", "1 хв (тест)"),
+        ("6", "6 місяців"),
+        ("12", "1 рік"),
+        ("36", "3 роки"),
+        ("60", "5 років"),
+        ("120", "10 років")
+    };
+}
+
+<form asp-action="Index" method="post" class="app">
+    <section class="letter">
+        <button type="button" class="small-btn fs-btn" onclick="toggleFull()">Повний екран</button>
+        <textarea asp-for="Text" id="letterText"></textarea>
+        <span asp-validation-for="Text" class="error"></span>
+        <button type="button" class="small-btn inspire-btn" onclick="inspire()">Згенерувати!</button>
+    </section>
+
+    <aside class="panel">
+        <label class="caption">Доставити через</label>
+        <div class="pills">
+            @foreach (var o in options)
+            {
+                <input type="radio" asp-for="DeliverIn" value="@o.Value" id="d_@o.Value" />
+                <label for="d_@o.Value">@o.Label</label>
+            }
+        </div>
+
+        <label class="caption" asp-for="Email">Переконайтеся, що ви отримаєте свого листа</label>
+        <input asp-for="Email" class="field" placeholder="Будь ласка, введіть email" />
+        <span asp-validation-for="Email" class="error"></span>
+
+        <label class="caption">Оберіть стиль</label>
+        <div class="field style-row"><span>Відправити цей лист</span><b>Free</b></div>
+
+        <button type="submit" class="send-btn">Відправити листа</button>
+    </aside>
+</form>
+
+@section Scripts {
+    <script>
+        const ideas = [
+            "Ким ти мрієш бути через кілька років?",
+            "Які в тебе захоплення зараз?",
+            "Які в тебе цілі на наступний рік?",
+            "Що ти хочеш сказати собі майбутньому?",
+            "За що ти вдячний сьогодні?"
+        ];
+        function inspire() {
+            const t = document.getElementById("letterText");
+            t.value += "\n" + ideas[Math.floor(Math.random() * ideas.length)] + "\n";
+            t.focus();
+        }
+        function toggleFull() {
+            document.querySelector(".letter").classList.toggle("full");
+        }
+    </script>
+}
